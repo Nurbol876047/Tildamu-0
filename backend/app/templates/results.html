@@ -1,0 +1,79 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="max-w-6xl mx-auto space-y-8">
+    <div class="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
+        <div>
+            <h1 class="text-4xl font-bold text-gray-800">Результаты</h1>
+            <p class="text-gray-600 mt-2">Отчеты формируются из аудио, анализа и слов в PostgreSQL.</p>
+        </div>
+        <form method="get" action="/results" class="flex gap-2">
+            <select name="child_id" class="px-4 py-3 rounded-2xl border border-gray-200 bg-white text-sm">
+                <option value="">Последний отчет</option>
+                {% for child in children %}
+                <option value="{{ child.id }}">{{ child.full_name }} · {{ child.age }}</option>
+                {% endfor %}
+            </select>
+            <button class="px-4 py-3 rounded-2xl bg-gray-900 text-white text-sm font-bold">Открыть</button>
+        </form>
+    </div>
+
+    {% if not report %}
+    <section class="rounded-3xl bg-white/80 border border-white/60 p-10 text-center shadow-lg">
+        <h2 class="text-2xl font-bold text-gray-800">Пока нет результатов</h2>
+        <p class="text-gray-600 mt-2">Запишите слова на странице диагностики или датасета, и здесь появится отчет.</p>
+        <a href="/diagnosis" class="inline-flex mt-6 px-6 py-3 rounded-full gradient-cta text-white font-semibold no-underline">Начать диагностику</a>
+    </section>
+    {% else %}
+    <section class="rounded-3xl bg-white/80 border border-white/60 p-8 shadow-xl space-y-6">
+        <div class="flex flex-col gap-4 md:flex-row md:items-start md:justify-between">
+            <div>
+                <p class="text-sm font-bold uppercase tracking-widest text-blue-soft">Общий отчет</p>
+                <h2 class="text-3xl font-bold text-gray-800 mt-1">{{ report.child.full_name }}</h2>
+                <p class="text-gray-500 mt-1">{{ report.child.age }} лет · {{ report.child.disorder_type }} · ID {{ report.child.parent_name }}</p>
+            </div>
+            <a href="/api/reports/child/{{ report.child.id }}/html" target="_blank" class="px-5 py-3 rounded-full bg-gray-900 text-white text-sm font-bold no-underline">HTML-отчет</a>
+        </div>
+        <p class="text-gray-700 leading-relaxed">{{ report.summary }}</p>
+        <div class="grid md:grid-cols-4 gap-3">
+            {% for label, value, tone in [
+                ["Попытки", report.total_audio, "bg-blue-50"],
+                ["Средняя точность", report.average_accuracy ~ "%", "bg-mint/20"],
+                ["Общий риск", report.overall_risk_level, "bg-orange-soft/20"],
+                ["Слов", report.words_practiced, "bg-purple-soft/20"]
+            ] %}
+            <div class="rounded-2xl {{ tone }} p-5">
+                <p class="text-xs uppercase tracking-widest text-gray-500 font-bold">{{ label }}</p>
+                <p class="text-3xl font-bold text-gray-800 mt-1">{{ value }}</p>
+            </div>
+            {% endfor %}
+        </div>
+    </section>
+
+    <section class="grid lg:grid-cols-2 gap-6">
+        <div class="rounded-3xl bg-white/80 border border-white/60 p-6 shadow-lg">
+            <h3 class="text-xl font-bold text-gray-800 mb-4">Слова</h3>
+            <div class="space-y-3">
+                {% for item in report.word_summaries %}
+                <div class="rounded-2xl bg-gray-50 border border-gray-100 p-4">
+                    <div class="flex items-center justify-between gap-3">
+                        <p class="font-bold text-gray-800">{{ item.expected_word }}</p>
+                        <span class="text-sm font-bold text-blue-soft">{{ item.average_accuracy }}%</span>
+                    </div>
+                    <p class="text-xs text-gray-500 mt-1">Попытки: {{ item.attempts }} · Лучший результат: {{ item.best_accuracy }}% · Риск: {{ item.latest_risk_level }}</p>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+        <div class="rounded-3xl bg-white/80 border border-white/60 p-6 shadow-lg">
+            <h3 class="text-xl font-bold text-gray-800 mb-4">Следующие действия</h3>
+            <ul class="space-y-3">
+                {% for action in report.next_actions %}
+                <li class="rounded-2xl bg-gray-50 border border-gray-100 px-4 py-3 text-sm text-gray-700">{{ action }}</li>
+                {% endfor %}
+            </ul>
+        </div>
+    </section>
+    {% endif %}
+</div>
+{% endblock %}

@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="{{ lang }}">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="/static/assets/img/tdm.png" type="image/png">
+    <title>{{ page_title }} - {{ app_name }}</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        mint: '#A8E6CF',
+                        'mint-light': '#C5F0DC',
+                        'mint-dark': '#7FD8BE',
+                        'blue-light': '#A8D8EA',
+                        'blue-soft': '#7FB3D5',
+                        beige: '#F5E6D3',
+                        'beige-light': '#FBF5ED',
+                        'purple-soft': '#D8BFD8',
+                        'orange-soft': '#FDB777'
+                    },
+                    animation: {
+                        'pulse-soft': 'pulse-soft 2s ease-in-out infinite',
+                        'float': 'float 3s ease-in-out infinite'
+                    },
+                    keyframes: {
+                        'pulse-soft': {
+                            '0%, 100%': { opacity: '1', transform: 'scale(1)' },
+                            '50%': { opacity: '0.8', transform: 'scale(1.05)' }
+                        },
+                        'float': {
+                            '0%, 100%': { transform: 'translateY(0px)' },
+                            '50%': { transform: 'translateY(-14px)' }
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; overflow-x: hidden; }
+        .gradient-hero { background: linear-gradient(135deg, #A8E6CF, #7FB3D5, #D8BFD8); }
+        .gradient-cta { background: linear-gradient(135deg, #7FB3D5, #A8E6CF); }
+        .gradient-icon-blue { background: linear-gradient(135deg, #7FB3D5, #A8E6CF); }
+        .gradient-icon-green { background: linear-gradient(135deg, #A8E6CF, #7FD8BE); }
+        .gradient-icon-orange { background: linear-gradient(135deg, #FDB777, #F5E6D3); }
+        .gradient-icon-purple { background: linear-gradient(135deg, #D8BFD8, #C4A5C4); }
+        .gradient-card-blue { background: linear-gradient(135deg, #ffffff, #F0F9FF); }
+        .gradient-card-green { background: linear-gradient(135deg, #ffffff, #F0FDF4); }
+        .gradient-card-orange { background: linear-gradient(135deg, #ffffff, #FEF3F2); }
+        .gradient-card-purple { background: linear-gradient(135deg, #ffffff, #FAF5FF); }
+        .gradient-card-beige { background: linear-gradient(135deg, #FBF5ED, #ffffff); }
+        .gradient-bg { background: linear-gradient(135deg, #FAFBFC, #F7FAFC, #EDF7F6); }
+        .gradient-progress { background: linear-gradient(90deg, #7FB3D5, #A8E6CF); }
+        .gradient-record-btn { background: linear-gradient(135deg, #7FB3D5, #A8E6CF); }
+        .gradient-record-btn-active { background: linear-gradient(135deg, #FC8181, #F56565); }
+    </style>
+    {% block head %}{% endblock %}
+</head>
+<body class="min-h-screen gradient-bg">
+<header class="bg-white/80 backdrop-blur-sm border-b border-gray-200/50 sticky top-0 z-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
+        <div class="flex items-center justify-between flex-wrap gap-4">
+            <a href="/" class="flex items-center gap-3 no-underline">
+                <div class="w-12 h-12 rounded-2xl gradient-icon-blue flex items-center justify-center">
+                    <svg class="w-6 h-6 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg>
+                </div>
+                <div>
+                    <h1 class="text-xl font-semibold text-gray-800">{{ app_name }}</h1>
+                    <p class="text-sm text-gray-500">{{ t.subtitle }}</p>
+                </div>
+            </a>
+            <div class="flex items-center gap-2">
+                {% for code, label in [('ru', 'RU'), ('kk', 'KK'), ('en', 'EN')] %}
+                <a href="{{ request.url.path }}?lang={{ code }}" class="px-3 py-2 text-sm font-semibold rounded-full border no-underline {{ 'bg-gray-900 text-white border-gray-900' if lang == code else 'bg-white/70 text-gray-600 border-gray-200 hover:bg-white' }}">{{ label }}</a>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+</header>
+
+<nav class="bg-white/60 backdrop-blur-sm border-b border-gray-200/50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex gap-2 overflow-x-auto py-3">
+            {% for item in nav_items %}
+            <a href="{{ item.href }}" class="inline-flex items-center gap-2 px-4 py-2 text-sm font-medium rounded-full whitespace-nowrap transition-colors no-underline {{ 'bg-gray-900 text-white' if page == item.page else 'text-gray-600 hover:bg-gray-100' }}">
+                <span class="w-2 h-2 rounded-full {{ 'bg-white' if page == item.page else 'bg-blue-soft' }}"></span>
+                {{ t[item.label_key] }}
+            </a>
+            {% endfor %}
+        </div>
+    </div>
+</nav>
+
+<main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+    {% block content %}{% endblock %}
+</main>
+
+<footer class="bg-white/60 backdrop-blur-sm border-t border-gray-200/50 mt-16">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <div class="text-center text-sm text-gray-500">
+            <p>{{ t.footer }}</p>
+        </div>
+    </div>
+</footer>
+
+<script src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+<script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+<script src="/static/js/react-components.js"></script>
+{% block scripts %}{% endblock %}
+</body>
+</html>

@@ -3,12 +3,14 @@ from contextlib import asynccontextmanager
 
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.staticfiles import StaticFiles
 
 from app import models  # noqa: F401
 from app.api.routes import analysis, audio, cache, children, dashboard, reports, words
 from app.core.config import settings
 from app.core.database import Base, SessionLocal, engine
 from app.data.seed_words import seed_words
+from app.web import routes as web_routes
 
 
 @asynccontextmanager
@@ -42,19 +44,11 @@ app.include_router(analysis.router, prefix=settings.api_prefix)
 app.include_router(dashboard.router, prefix=settings.api_prefix)
 app.include_router(cache.router, prefix=settings.api_prefix)
 app.include_router(reports.router, prefix=settings.api_prefix)
+app.mount("/static", StaticFiles(directory=settings.static_dir), name="static")
+app.include_router(web_routes.router)
 
 
 @app.get("/health", tags=["system"])
 def health() -> dict[str, str]:
     return {"status": "ok"}
 
-
-@app.get("/", tags=["system"])
-def root() -> dict[str, str]:
-    return {
-        "status": "running",
-        "frontend": "http://localhost:5173",
-        "swagger": "http://localhost:8000/docs",
-        "health": "http://localhost:8000/health",
-        "cache": "http://localhost:8000/api/cache/status",
-    }

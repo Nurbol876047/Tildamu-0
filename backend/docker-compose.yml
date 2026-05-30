@@ -4,22 +4,20 @@ services:
     container_name: ai-logoped-backend
     ports:
       - "8000:8000"
+      - "5173:8000"
     environment:
       DATABASE_URL: postgresql+psycopg2://postgres:postgres@postgres:5432/speech_ai
-      REDIS_URL: redis://redis:6379/0
       CACHE_TTL_SECONDS: 300
       AUDIO_CACHE_TTL_SECONDS: 3600
       CACHE_KEY_PREFIX: ai-logoped
       UPLOAD_DIR: uploads/audio
       STT_PROVIDER: mock
-      CORS_ORIGINS: http://localhost:5173,http://127.0.0.1:5173,http://localhost:3000
+      CORS_ORIGINS: http://localhost:5173,http://127.0.0.1:5173,http://localhost:8000,http://127.0.0.1:8000
     volumes:
       - ./uploads:/app/uploads
     depends_on:
       postgres:
         condition: service_healthy
-      redis:
-        condition: service_started
 
   postgres:
     image: postgres:16-alpine
@@ -35,10 +33,6 @@ services:
       interval: 5s
       timeout: 5s
       retries: 10
-
-  redis:
-    image: redis:7-alpine
-    container_name: ai-logoped-redis
 
 volumes:
   postgres_data:

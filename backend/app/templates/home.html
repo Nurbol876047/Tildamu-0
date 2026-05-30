@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="space-y-12">
+    <section class="relative overflow-hidden rounded-3xl gradient-hero p-8 md:p-12">
+        <div class="relative z-10 grid md:grid-cols-2 gap-8 items-center">
+            <div class="space-y-6">
+                <div class="inline-flex items-center gap-2 bg-white/20 backdrop-blur-sm px-4 py-2 rounded-full">
+                    <span class="text-white text-sm font-semibold">Powered by AI Technology</span>
+                </div>
+                <h1 class="text-4xl md:text-5xl font-bold text-white leading-tight">Помогаем детям говорить уверенно</h1>
+                <p class="text-xl text-white/90">Современная AI-диагностика речевых нарушений у детей с персонализированными рекомендациями логопедов.</p>
+                <div class="flex flex-wrap gap-3">
+                    <a href="/diagnosis" class="inline-flex items-center gap-2 px-6 py-3 bg-white text-blue-soft font-medium rounded-full hover:bg-white/90 transition-colors no-underline">Начать диагностику</a>
+                    <a href="/dataset" class="inline-flex items-center gap-2 px-6 py-3 bg-white/10 backdrop-blur-sm text-white border border-white/30 font-medium rounded-full hover:bg-white/20 transition-colors no-underline">Собрать датасет</a>
+                </div>
+            </div>
+            <div class="relative">
+                <img src="/static/assets/img/preview_img_6215_661.jpg" alt="TilDamu" class="w-full max-w-md mx-auto rounded-3xl shadow-2xl bg-white/40 p-3 object-cover">
+                <div id="react-home-stats"
+                     data-children="{{ stats.total_children }}"
+                     data-audio="{{ stats.total_audio }}"
+                     data-analysis="{{ stats.total_analysis }}"
+                     data-accuracy="{{ stats.avg_accuracy }}"></div>
+            </div>
+        </div>
+    </section>
+
+    <section class="space-y-6">
+        <div class="text-center space-y-3">
+            <h2 class="text-3xl font-bold text-gray-800">Что мы предлагаем</h2>
+            <p class="text-lg text-gray-600 max-w-2xl mx-auto">FastAPI-платформа для диагностики, датасета, отчетов и панели специалиста.</p>
+        </div>
+        <div id="react-feature-grid"></div>
+    </section>
+
+    <section class="bg-white rounded-3xl p-8 md:p-12 shadow-lg">
+        <div class="text-center space-y-3 mb-12">
+            <h2 class="text-3xl font-bold text-gray-800">Как это работает</h2>
+            <p class="text-lg text-gray-600">Один backend, одна база данных, та же логика записи и AI-анализа.</p>
+        </div>
+        <div class="grid md:grid-cols-3 gap-8">
+            {% for step in [
+                ["1", "Запись голоса", "Ребенок повторяет слова, браузер записывает аудио и отправляет его в FastAPI."],
+                ["2", "AI-анализ", "Backend сохраняет аудио, запускает mock STT/AI и считает accuracy/risk."],
+                ["3", "Отчет", "Логопед видит историю, общую сводку и следующие действия."]
+            ] %}
+            <div class="text-center space-y-4">
+                <div class="w-16 h-16 rounded-full gradient-icon-blue flex items-center justify-center mx-auto">
+                    <span class="text-2xl font-bold text-white">{{ step[0] }}</span>
+                </div>
+                <h3 class="text-xl font-semibold text-gray-800">{{ step[1] }}</h3>
+                <p class="text-gray-600">{{ step[2] }}</p>
+            </div>
+            {% endfor %}
+        </div>
+    </section>
+</div>
+{% endblock %}

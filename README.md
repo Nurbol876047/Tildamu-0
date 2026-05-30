@@ -2,15 +2,18 @@
 
 Готовая demo-система:
 
-`Ребенок говорит слово -> аудио загружается -> AI анализирует -> выводится результат -> логопед видит ошибки`
+`Ребенок говорит слово -> аудио загружается -> FastAPI анализирует -> выводится результат -> логопед видит ошибки`
 
 ## Состав
 
-- `backend/` — FastAPI, SQLAlchemy 2.0, PostgreSQL, Alembic, Pydantic v2, mock STT/AI.
-- `frontend/` — архивный PHP-фронт TDM2.2 из `TDM2.2 frontend implemented.zip`.
-- `backend/docker-compose.yml` — backend, PostgreSQL и Redis cache.
+- `backend/` — единое приложение FastAPI: API, HTML-страницы, React-компоненты, SQLAlchemy 2.0, PostgreSQL, Alembic, Pydantic v2, mock STT/AI.
+- `backend/app/templates/` — страницы, перенесенные с PHP на FastAPI/Jinja.
+- `backend/app/static/js/react-components.js` — небольшие React-компоненты для карточек на главной.
+- `backend/docker-compose.yml` — приложение и одна внешняя база данных PostgreSQL.
 
-## Запуск backend
+Redis и PHP/MariaDB слой убраны из запуска. Кэш работает in-memory внутри FastAPI.
+
+## Запуск
 
 ```bash
 cd backend
@@ -18,38 +21,23 @@ cp .env.example .env
 docker compose up --build
 ```
 
+Frontend доступен на двух адресах одного FastAPI-приложения:
+
+- `http://localhost:5173`
+- `http://localhost:8000`
+
 Swagger: `http://localhost:8000/docs`
 
-## Запуск frontend
-
-```bash
-cd frontend
-php -S 0.0.0.0:5173 router.php
-```
-
-Frontend: `http://localhost:5173`
-
-Прямые страницы PHP-фронта:
+## Страницы
 
 - `http://localhost:5173/`
 - `http://localhost:5173/diagnosis`
 - `http://localhost:5173/dataset`
+- `http://localhost:5173/dataset-history`
 - `http://localhost:5173/results`
+- `http://localhost:5173/therapist`
 
-Страница `frontend/app/Views/pages/dataset.php` подключена к FastAPI backend:
-
-- создает ребенка через `POST /api/children`;
-- создает или находит слово через `POST /api/words/ensure`;
-- отправляет запись микрофона через `POST /api/audio/upload`;
-- после серии открывает общий отчет `GET /api/reports/child/{id}/html`.
-
-Страница `frontend/app/Views/pages/dataset_history.php` показывает все записи датасета:
-
-- группирует аудио по ребенку/ID;
-- раскрывает все попытки внутри блока владельца;
-- дает прослушать файл и удалить неудачную запись через `DELETE /api/audio/{audio_id}`.
-
-Подробная отметка по backend-файлам: `BACKEND_CHANGES.md`.
+Legacy-ссылки вида `/diagnosis.php`, `/dataset.php`, `/results.php` также открываются через FastAPI.
 
 ## Seed-данные
 

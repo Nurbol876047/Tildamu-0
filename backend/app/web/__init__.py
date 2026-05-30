@@ -1,0 +1,1 @@
+"""FastAPI-rendered frontend pages."""

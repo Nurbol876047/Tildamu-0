@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="max-w-6xl mx-auto space-y-6">
+    <div class="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+        <div>
+            <h1 class="text-4xl font-bold text-gray-800">История датасета</h1>
+            <p class="text-gray-600 mt-2">Все аудиозаписи теперь берутся напрямую из FastAPI и PostgreSQL.</p>
+        </div>
+        <a href="/dataset" class="inline-flex items-center justify-center px-5 py-3 rounded-full bg-gray-900 text-white text-sm font-semibold no-underline">Новая запись</a>
+    </div>
+
+    <section class="bg-white/80 border border-white/50 rounded-3xl shadow-xl p-6 space-y-4">
+        <div class="grid md:grid-cols-4 gap-3">
+            <input id="historySearch" type="search" class="md:col-span-3 px-4 py-3 rounded-2xl border border-gray-200 text-sm focus:outline-none focus:ring-2 focus:ring-blue-soft/30" placeholder="Поиск по ребёнку, слову или типу нарушения">
+            <button id="historyRefresh" class="px-4 py-3 rounded-2xl bg-blue-soft text-white text-sm font-bold">Обновить</button>
+        </div>
+        <div id="historyTotals" class="grid md:grid-cols-3 gap-3"></div>
+    </section>
+
+    <section id="historyList" class="space-y-4"></section>
+    <div id="historyEmpty" class="hidden rounded-3xl bg-white/80 border border-white/50 p-10 text-center text-gray-500">Записей пока нет.</div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="/static/js/dataset-history.js"></script>
+{% endblock %}

@@ -1,0 +1,78 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="max-w-7xl mx-auto space-y-8">
+    <div class="flex items-start justify-between flex-wrap gap-4">
+        <div>
+            <h1 class="text-4xl font-bold text-gray-800">Панель логопеда</h1>
+            <p class="text-lg text-gray-600 mt-2">Пациенты, записи и динамика из единой PostgreSQL базы.</p>
+        </div>
+        <a href="/dataset-history" class="px-5 py-3 rounded-full bg-gray-900 text-white text-sm font-bold no-underline">История датасета</a>
+    </div>
+
+    <section class="grid md:grid-cols-4 gap-6">
+        {% for label, value, tone in [
+            ["Всего детей", stats.total_children, "gradient-card-blue"],
+            ["Аудио", stats.total_audio, "gradient-card-green"],
+            ["Анализов", stats.total_analysis, "gradient-card-beige"],
+            ["Средняя точность", stats.avg_accuracy ~ "%", "gradient-card-purple"]
+        ] %}
+        <div class="{{ tone }} border-0 shadow-lg rounded-2xl p-6">
+            <p class="text-sm text-gray-500">{{ label }}</p>
+            <p class="text-3xl font-bold text-gray-800 mt-2">{{ value }}</p>
+        </div>
+        {% endfor %}
+    </section>
+
+    <section class="bg-white/80 border border-white/60 rounded-3xl p-6 shadow-lg space-y-4">
+        <div class="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+            <h2 class="text-2xl font-bold text-gray-800">Пациенты</h2>
+            <input id="patientSearch" type="search" class="px-4 py-2 rounded-full border border-gray-200 text-sm" placeholder="Поиск">
+        </div>
+        {% if children|length == 0 %}
+        <div class="text-center py-12 text-gray-500">Пациентов пока нет. После диагностики карточки появятся здесь автоматически.</div>
+        {% else %}
+        <div id="patientList" class="grid lg:grid-cols-2 gap-6">
+            {% for child in children %}
+            {% set analyses = child.audio_records | map(attribute='analysis_result') | list %}
+            {% set valid = analyses | select | list %}
+            {% set avg = (valid | map(attribute='accuracy') | sum / (valid|length)) | round if valid|length else 0 %}
+            <article class="patient-card border-0 shadow-lg bg-white rounded-2xl overflow-hidden" data-name="{{ child.full_name|lower }}">
+                <div class="p-6 border-b border-gray-100 flex items-start justify-between">
+                    <div>
+                        <h3 class="text-xl font-semibold text-gray-800">{{ child.full_name }}</h3>
+                        <p class="text-sm text-gray-500">{{ child.age }} лет · {{ child.disorder_type }}</p>
+                    </div>
+                    <span class="inline-block px-3 py-1 text-xs font-medium rounded-full bg-mint text-white">Активен</span>
+                </div>
+                <div class="p-6 space-y-4">
+                    <div class="flex items-center justify-between text-sm">
+                        <span class="text-gray-600">Прогресс</span>
+                        <span class="font-semibold text-blue-soft">{{ avg|int }}%</span>
+                    </div>
+                    <div class="w-full bg-gray-200 rounded-full h-2">
+                        <div class="gradient-progress h-2 rounded-full" style="width: {{ avg|int }}%"></div>
+                    </div>
+                    <div class="flex items-center justify-between pt-2 border-t text-sm text-gray-500">
+                        <span>{{ child.audio_records|length }} записей</span>
+                        <a href="/results?child_id={{ child.id }}" class="text-blue-soft font-bold no-underline">Отчет</a>
+                    </div>
+                </div>
+            </article>
+            {% endfor %}
+        </div>
+        {% endif %}
+    </section>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+document.getElementById('patientSearch')?.addEventListener('input', (event) => {
+    const q = event.target.value.trim().toLowerCase();
+    document.querySelectorAll('.patient-card').forEach((card) => {
+        card.classList.toggle('hidden', q && !card.dataset.name.includes(q));
+    });
+});
+</script>
+{% endblock %}

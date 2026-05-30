@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="max-w-3xl mx-auto space-y-8">
+    <div>
+        <a href="/courses" class="inline-flex items-center gap-2 text-sm text-gray-500 hover:text-gray-700 no-underline mb-4">← Курсы</a>
+        <h1 class="text-3xl font-bold text-gray-800">Создать курс</h1>
+    </div>
+
+    <form method="POST" action="/course-store" enctype="multipart/form-data" class="bg-white rounded-3xl shadow-xl p-8 space-y-6">
+        <label class="space-y-2 block">
+            <span class="block text-sm font-medium text-gray-700">Название курса</span>
+            <input type="text" name="title" required class="w-full px-4 py-3 border border-gray-200 rounded-2xl text-sm focus:outline-none focus:ring-2 focus:ring-blue-soft/50">
+        </label>
+        <label class="space-y-2 block">
+            <span class="block text-sm font-medium text-gray-700">Описание</span>
+            <textarea name="description" rows="3" class="w-full px-4 py-3 border border-gray-200 rounded-2xl text-sm focus:outline-none focus:ring-2 focus:ring-blue-soft/50 resize-none"></textarea>
+        </label>
+        <label class="space-y-2 block">
+            <span class="block text-sm font-medium text-gray-700">Содержание курса</span>
+            <textarea name="content" rows="8" class="w-full px-4 py-3 border border-gray-200 rounded-2xl text-sm focus:outline-none focus:ring-2 focus:ring-blue-soft/50 resize-y"></textarea>
+        </label>
+        <button type="submit" class="w-full py-3 text-white font-medium rounded-2xl gradient-cta hover:opacity-90 transition-opacity">Создать курс</button>
+    </form>
+</div>
+{% endblock %}

@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="max-w-xl mx-auto">
+    <section class="rounded-3xl bg-white/80 border border-white/60 p-8 shadow-xl space-y-5">
+        <div>
+            <p class="text-sm font-bold uppercase tracking-widest text-blue-soft">{{ "Регистрация" if register else "Вход" }}</p>
+            <h1 class="text-3xl font-bold text-gray-800 mt-1">{{ "Создать аккаунт" if register else "Вход в TilDamu" }}</h1>
+            <p class="text-gray-600 mt-2">Страница перенесена в FastAPI. Основные demo-функции доступны без отдельной PHP-сессии.</p>
+        </div>
+        <div class="space-y-3">
+            <input type="email" class="w-full px-4 py-3 rounded-2xl border border-gray-200 text-sm" placeholder="Email">
+            <input type="password" class="w-full px-4 py-3 rounded-2xl border border-gray-200 text-sm" placeholder="Пароль">
+            <a href="/" class="block text-center w-full py-3 rounded-2xl gradient-cta text-white font-bold no-underline">Продолжить</a>
+        </div>
+    </section>
+</div>
+{% endblock %}

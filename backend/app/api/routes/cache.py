@@ -11,11 +11,11 @@ def get_cache_status() -> dict[str, int | str | bool]:
     return {
         "enabled": True,
         "connected": cache.ping(),
-        "backend": "redis",
+        "backend": "memory",
         "key_prefix": settings.cache_key_prefix,
         "default_ttl_seconds": settings.cache_ttl_seconds,
         "audio_cache_ttl_seconds": settings.audio_cache_ttl_seconds,
-        "redis_dbsize": cache.dbsize(),
+        "entry_count": cache.dbsize(),
     }
 
 
@@ -27,4 +27,3 @@ def clear_app_cache() -> dict[str, int | str]:
         "deleted_keys": deleted,
         "pattern": cache.key("*"),
     }
-

@@ -10,15 +10,16 @@ class Settings(BaseSettings):
     app_name: str = "AI Logopedic Speech Analysis Platform"
     api_prefix: str = "/api"
     database_url: str = "postgresql+psycopg2://postgres:postgres@localhost:5432/speech_ai"
-    redis_url: str = "redis://localhost:6379/0"
     cache_ttl_seconds: int = 300
     audio_cache_ttl_seconds: int = 3600
     cache_key_prefix: str = "ai-logoped"
     upload_dir: Path = Path("uploads/audio")
+    static_dir: Path = Path("app/static")
+    templates_dir: Path = Path("app/templates")
     max_upload_mb: int = 30
     stt_provider: Literal["mock", "openai_whisper", "google"] = "mock"
     cors_origins: str = Field(
-        default="http://localhost:5173,http://127.0.0.1:5173,http://localhost:3000",
+        default="http://localhost:5173,http://127.0.0.1:5173,http://localhost:8000,http://127.0.0.1:8000",
         description="Comma-separated frontend origins.",
     )
 
